@@ -119,13 +119,13 @@ const $ = id => document.getElementById(id);
 const typeNames = {corporate:'Corporate', basement:'Basement', house:'House', condo:'Condo'};
 const stops = [
   ['Outside', [['outside','Walk to transit']]],
-  ['Entrance & halls', [['entrance','Building entrance'],['common','Halls & stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
-  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','No damp smell','basement']]],
-  ['Living room', [['space','Living room space'],['height','Ceiling height','basement'],['light','Daylight'],['shared','Shared spaces','house']]],
-  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement']]],
-  ['Kitchen', [['stove','Appliance condition'],['traces','No signs of pests']]],
-  ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water']]],
-  ['Comfort', [['heat','Heat'],['windows','Windows open & lock'],['noise','Noise level'],['cell','Cell signal']]]
+  ['Entrance & halls', [['entrance','Entrance locks and lighting'],['rentsafe','RentSafeTO sign colour','corporate'],['common','Halls & stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
+  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','Musty smell']]],
+  ['Living room', [['space','Living room space'],['height','Ceiling height','basement'],['waterMarks','Water marks low on walls','basement'],['light','Daylight'],['ceiling','Ceiling stains'],['outlets','Outlets work (plug in charger)'],['shared','Shared spaces','house']]],
+  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement'],['bedbugs','Bed bug signs on baseboards'],['alarms','Smoke and CO alarms']]],
+  ['Kitchen', [['underSink','Under kitchen sink: leaks, mould, droppings'],['traces','Cupboards: droppings, traps'],['fridge','Fridge and freezer cold'],['oven','Stove burners and oven'],['dishwasher','Inside dishwasher (if any)']]],
+  ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water'],['drains','Drains run fast'],['toilet','Toilet flush and base'],['fan','Bathroom fan'],['bathMould','Mould on caulk and grout']]],
+  ['Heat, windows & noise', [['heat','Heat: rads or vents warm'],['windows','Windows open & lock'],['noise','Noise level'],['cell','Cell signal']]]
 ];
 const utilities = ['Heat','Water','Hydro','Internet','Laundry','Parking'];
 const gutCalls = ['Love it','Maybe','No'];

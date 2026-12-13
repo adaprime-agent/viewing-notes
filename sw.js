@@ -1,6 +1,6 @@
 /* Keep just the public page on this device, never viewing names or answers. */
 const prefix = 'viewing-notes-shell:';
-const cacheName = prefix + '2ce1e541e2a6f5ae';
+const cacheName = prefix + '54508072391b5aac';
 const root = new URL(self.registration.scope);
 const shell = new URL('index.html', root);
 self.addEventListener('install', event => {
@@ -12,8 +12,11 @@ self.addEventListener('install', event => {
 });
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
-    for(const name of await caches.keys()) if(name.startsWith(prefix) && name !== cacheName) await caches.delete(name);
+    const replaced = (await caches.keys()).filter(name => name.startsWith(prefix) && name !== cacheName);
+    for(const name of replaced) await caches.delete(name);
     await self.clients.claim();
+    // A page that opened from the replaced copy reloads once into this version; its notes are already saved.
+    if(replaced.length) for(const client of await self.clients.matchAll({type:'window'})) client.navigate?.(client.url)?.catch(() => {});
   })());
 });
 self.addEventListener('fetch', event => {
