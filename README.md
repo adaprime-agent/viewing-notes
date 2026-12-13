@@ -1,2 +1,2 @@
-A small offline notes page for apartment viewings.
-No data leaves the device unless you share it.
+One scrolling checklist for apartment viewings. Open it online once for offline use.
+Answers stay in this browser unless you share or copy them. Use a nickname in prefilled links.

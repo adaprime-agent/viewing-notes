@@ -2,482 +2,272 @@
 <html lang="en-CA">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#faf9f4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#17221e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f8f8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17211d" media="(prefers-color-scheme: dark)">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src 'self'; img-src data:; base-uri 'none'; connect-src 'none'; form-action 'none'">
 <link rel="icon" href="data:,">
 <title>Viewing notes</title>
 <style>
 :root {
-  color-scheme: light dark;
-  --bg:#faf9f4; --card:#fff; --ink:#192c25; --muted:#53675e; --line:#d4dcd2;
-  --soft:#f1f4ed; --accent:#24583f; --accent-fg:#fff; --mint:#deeedb;
-  --warn:#893519; --warn-fill:#ffeadf; --dim:#4c5960; --dim-fill:#e6eaed;
-  --ring:#3d7655; --title:Georgia, 'Times New Roman', serif;
+  color-scheme:light dark;
+  --bg:#f8f8f1; --paper:#fffefa; --ink:#1c3028; --muted:#576a5e; --line:#d3dacf; --tint:#e8eee5;
+  --green:#226046; --green-ink:#fff; --rust:#923f2f; --red-ink:#fff; --focus:#3976b1;
+  --serif:Georgia,'Times New Roman',serif;
 }
-@media (prefers-color-scheme:dark) { :root {
-  --bg:#17221e; --card:#1e2d26; --ink:#f2f3e9; --muted:#b0bfb3; --line:#405046;
-  --soft:#26382e; --accent:#c2e4b5; --accent-fg:#152b1e; --mint:#2e4935;
-  --warn:#ffc5ab; --warn-fill:#523326; --dim:#d4dbdf; --dim-fill:#354048; --ring:#c6e897;
-} }
-*,*::before,*::after { box-sizing:border-box }
-html { -webkit-text-size-adjust:100%; scroll-padding-top:4.3rem }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.43 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; overflow-wrap:anywhere }
-button,input,select,textarea,a { font:inherit; color:inherit }
-button,a,summary,label,select,input[type=range] { -webkit-tap-highlight-color:transparent }
-button,select,a,summary { touch-action:manipulation; cursor:pointer }
-button { background:none; border:0; padding:0 }
-button,input,textarea,select { min-height:44px; min-width:0 }
-button,a,summary { -webkit-user-select:none; user-select:none }
-:where(button,a,summary,input,textarea,select):focus-visible { outline:3px solid var(--ring); outline-offset:2px }
-[hidden] { display:none!important }
-svg.icon { width:20px;height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:1.65; stroke-linecap:round; stroke-linejoin:round }
-.wrap,.barinner { width:min(100%,660px); margin-inline:auto; padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right)) }
-.mast { padding-top:max(18px,env(safe-area-inset-top)); padding-bottom:14px }
-.topline,.placehead,.titleline,.sheethead,.grouphead,.ratinghead,.foot .barinner,.sec-head { display:flex; align-items:center; justify-content:space-between; gap:10px }
-.brand,.save,.btn,.send,.preview,.subline,.close,.status,.pill,.actionlink,.bare,.smallstat { display:inline-flex; align-items:center; justify-content:center; gap:7px }
-.brand { font-size:.69rem; letter-spacing:.16em; font-weight:750; color:var(--accent) }
-.brand svg.icon { width:23px;height:23px }
-.save { color:var(--muted); font-size:.77rem; font-weight:600; gap:5px }
-.save::before { content:""; width:7px;height:7px;border-radius:50%;background:var(--accent) }
-.save.fail { color:var(--warn) } .save.fail::before {background:var(--warn)}
-.topline { margin-top:-8px }
-.mast .titleline { margin-top:2px; align-items:center; justify-content:space-between }
-.place-meta { display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-top:5px;font-size:.85rem;color:var(--muted) }
-h1,h2,h3,p { margin:0 }
-h1,h2,.sheethead h2 {font-family:var(--title); font-weight:500; letter-spacing:-.035em; line-height:1.08 }
-h1 { font-size:clamp(2rem,8vw,2.65rem) } h2 { font-size:1.8rem }
-.topline .bare { color:var(--accent); font-weight:650; font-size:.84rem; gap:3px; min-width:59px; flex:none }
-.subline { justify-content:flex-start; color:var(--muted); font-size:.84rem; margin-top:4px }
-.editplace,.btn { border:1px solid var(--line); border-radius:12px; background:var(--card); padding:0 13px; font-weight:650 }
-.editplace { width:44px; flex:none; display:grid;place-items:center }
-.titleline { justify-content:flex-start; gap:8px }
-.place-title { min-width:0 }
-#placeSetup { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px }
-#placeSetup .grid2 {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
-.setuprow {display:flex;align-items:flex-end;justify-content:space-between;gap:8px; margin-top:10px}
-.setuprow .field {flex:1}
-.setuprow .btn {margin-left:auto; color:var(--accent)}
-.tabs { position:sticky; top:0; z-index:4; border-block:1px solid var(--line); background:var(--bg) }
-.tabs .wrap { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:3px; padding-block:5px }
-.tab { min-height:44px; border-radius:10px; color:var(--muted); font-size:.9rem; font-weight:650 }
-.tab[aria-current=page] {background:var(--mint); color:var(--accent)}
-main { padding-block:20px calc(96px + env(safe-area-inset-bottom)) }
-.sec-head { align-items:flex-end; margin-bottom:12px }
-.kicker,.cardlegend { font-size:.68rem; letter-spacing:.13em; text-transform:uppercase; font-weight:750; color:var(--accent); line-height:1.3 }
-.kicker {margin-bottom:4px}
-.smallstat { color:var(--muted); font-size:.83rem; font-variant-numeric:tabular-nums; font-weight:650; white-space:nowrap }
-.rail { height:4px; border-radius:3px; background:var(--line); overflow:hidden; margin-bottom:15px }
-.rail > i {display:block;height:100%;width:0;background:var(--accent)}
-.area,.group { background:var(--card); border:1px solid var(--line); border-radius:16px; margin-top:9px }
-.area summary { display:flex;align-items:center;gap:10px;list-style:none;min-height:58px;padding:9px 13px;color:var(--ink);border-radius:16px;line-height:1.25 }
-summary::-webkit-details-marker {display:none}
-.tile { display:grid;place-items:center; flex:none; border-radius:9px; background:var(--soft); color:var(--accent); width:32px;height:32px }
-.area-title {font-size:1rem; font-weight:700;min-width:0; flex:1}
-.area summary .count { color:var(--muted);font-size:.79rem; font-variant-numeric:tabular-nums; white-space:nowrap }
-.area summary .chev { width:15px;height:15px; color:var(--muted) }
-.area[open] summary .chev {transform:rotate(180deg)}
-.area[open] summary {border-bottom:1px solid var(--line); border-bottom-left-radius:0; border-bottom-right-radius:0}
-.area[open] .tile { background:var(--mint) }
-.item {padding:12px 14px 14px}
-.item + .item {border-top:1px solid var(--line)}
-.item h3,.field label,.fieldtitle,.ratinghead label { display:block; font-size:1rem; font-weight:640 }
-.hint,.caption,.helper { color:var(--muted); font-size:.85rem; line-height:1.4 }
-.hint {margin:2px 0 9px}
-.statusset,.seg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px }
-.status,.seg button,.pill { min-height:44px; border:1px solid var(--line); border-radius:9px; background:var(--soft); color:var(--muted); font-size:.88rem; font-weight:650 }
-.status svg {width:16px;height:16px}
-.status[data-pick=pass][aria-pressed=true],.seg button[aria-pressed=true],.pill[aria-pressed=true] { background:var(--mint); border-color:var(--accent); color:var(--accent) }
-.status[data-pick=issue][aria-pressed=true],.pill.flag[aria-pressed=true] {background:var(--warn-fill);border-color:var(--warn);color:var(--warn)}
-.status[data-pick=na][aria-pressed=true] { background:var(--dim-fill); color:var(--dim); border-color:var(--dim) }
-.item .note {margin-top:8px}
-.note input {background:var(--card)}
-input:not([type=range]),select,textarea { display:block;width:100%; font-size:16px; padding:10px 11px; line-height:1.35; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--ink) }
-input::placeholder,textarea::placeholder {color:var(--muted);opacity:.9}
-select {padding-right:4px}
-textarea {resize:vertical}
-.field {min-width:0;display:grid;gap:5px;align-content:start}
-.field:not(.biglabel) label,.field .fieldtitle,.fieldtitle {font-size:.92rem}
-.group { padding:15px;display:grid;gap:16px }
-.group + .group {margin-top:12px}
-.group h3 {font-size:1.03rem;font-weight:700}
-.grid2 {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
-.entries {display:grid; gap:7px}
-.toggles {display:flex;flex-wrap:wrap;gap:6px}
-.pill {padding:0 12px;min-width:50px}
-.pill[aria-pressed=true]::before {content:"✓"}
-.pill.flag {color:var(--warn)}
-.textbtn {font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-.ratinghead {align-items:center;flex-wrap:wrap}
-#ratingValue {font-variant-numeric:tabular-nums; font-weight:700;color:var(--accent)}
-input[type=range] {width:100%;margin:0;accent-color:var(--accent); border:0; background:transparent}
-.scale {display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted)}
-.foot { position:fixed;z-index:5;bottom:0;inset-inline:0;background:var(--bg);border-top:1px solid var(--line);padding-block:8px max(8px,env(safe-area-inset-bottom)) }
-.foot .barinner {gap:9px}
-.preview,.send,.actionlink {min-height:48px; border-radius:12px; font-weight:680; font-size:1rem; padding:0 15px}
-.preview,.actionlink { color:var(--accent); border:1px solid var(--line);background:var(--card) }
-.preview {flex:1}
-.send { flex:1.65; color:var(--accent-fg); background:var(--accent);border:1px solid var(--accent) }
-.send svg {width:18px;height:18px}
-#toast { position:fixed; z-index:9; bottom:calc(74px + env(safe-area-inset-bottom)); left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);border:1px solid var(--ink);border-radius:10px;padding:9px 13px;background:var(--ink);color:var(--bg);font-size:.88rem;box-shadow:0 3px 14px #0002 }
-#toast:empty {display:none}
-#shareSheet {color:var(--ink);background:var(--bg);width:min(calc(100% - 20px),560px);max-height:calc(100% - 24px);padding:17px;margin:auto;border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 65px #0003;overflow:auto}
-#shareSheet::backdrop {background:#081a14a8}
-.sheethead h2 {font-size:1.65rem}
-.close {width:44px;height:44px;border-radius:50%;border:1px solid var(--line);flex:none;background:var(--card)}
-#summaryText { margin-block:12px; height:45vh; min-height:100px; max-height:450px; background:var(--card); resize:none; line-height:1.5 }
-.sheetactions {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.sheetactions>* {text-align:center;padding-inline:7px;font-size:.92rem;white-space:nowrap}
-#summaryText {scrollbar-color:var(--line) var(--card);scrollbar-width:thin}
-.actionlink {text-decoration:none}
-#copyNotice { color:var(--accent);font-size:.88rem;font-weight:650 }
-#copyNotice:not(:empty) {margin-top:9px;border-radius:8px;padding:8px 10px;background:var(--mint)}
-#storageProblem {margin-top:8px;color:var(--warn);font-size:.86rem}
-@media(max-width:350px){.wrap,.barinner{padding-inline:12px}.statusset,.seg {gap:3px}.group,.item{padding-inline:11px}.setuprow{flex-wrap:wrap}.grid2{gap:8px}.topline .bare{min-width:50px}.pill{padding-inline:9px}}
-@media(min-width:620px){.mast{padding-top:24px}.area summary {padding-inline:17px}.item{padding-inline:17px}}
+@media(prefers-color-scheme:dark){:root{
+  --bg:#17211d; --paper:#1f2c26; --ink:#f1f3e9; --muted:#b0c0b2; --line:#415246; --tint:#2d4032;
+  --green:#b3ddb4; --green-ink:#132a1a; --rust:#efae99; --red-ink:#39190e; --focus:#a4d8ff;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;min-width:44px;min-height:44px;margin:0}
+button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:7px 12px;font-weight:650}
+button:active{filter:brightness(.92)}
+:where(button,input,textarea,select):focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+.page{max-width:640px;margin:auto;padding:0 max(16px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+header{padding-top:max(12px,env(safe-area-inset-top));padding-bottom:16px;border-bottom:1px solid var(--line)}
+.top,.meta,.edit-actions,.export,.dialog-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:.68rem;font-weight:800;letter-spacing:.15em}
+.brand svg{width:23px;height:23px}
+svg{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#editPlace{display:flex;align-items:center;gap:6px;color:var(--green);border-color:transparent;background:transparent;padding-inline:10px}
+#editPlace svg{width:14px;height:14px}#editPlace[aria-expanded=true] svg{transform:rotate(180deg)}
+h1{font:500 clamp(2.05rem,8vw,2.7rem)/1.05 var(--serif);letter-spacing:-.04em;margin:6px 0 10px}
+.meta{font-size:.82rem;color:var(--muted);flex-wrap:wrap;gap:4px 10px}
+#placeSub{font-weight:650}
+.device{display:flex;gap:5px;align-items:center}
+.device::before{content:'';background:var(--green);width:6px;height:6px;border-radius:50%}
+.device.failed,.warning{color:var(--rust)}.device.failed::before{background:var(--rust)}
+.warning{font-size:.88rem;margin-top:8px}
+#placeSetup,.card{border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+#placeSetup{margin-top:14px;padding:14px;display:grid;gap:12px}
+.edit-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px}
+.edit-actions{justify-content:flex-end;flex-wrap:wrap}.edit-actions #newPlace{margin-right:auto}
+.field{display:grid;gap:5px;min-width:0}
+.field label,.caption{font-size:.92rem;font-weight:680}
+input,select,textarea{display:block;width:100%;max-width:100%;min-width:0;border:1px solid var(--line);border-radius:9px;background:var(--bg);padding:9px 11px;line-height:1.4;font-size:16px}
+select{padding-right:2px}textarea{resize:vertical}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left}input[type=date]::-webkit-date-and-time-value{text-align:left}
+.stop{margin-top:20px}
+.stop h2{display:flex;gap:10px;align-items:center;font:500 1.44rem/1.18 var(--serif);letter-spacing:-.025em;margin-bottom:8px}
+.step{font:700 .7rem/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;letter-spacing:.06em;color:var(--green);background:var(--tint);border-radius:6px;padding:6px 7px;font-variant-numeric:tabular-nums;flex:none}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:5px;align-items:center;padding:5px 8px 5px 12px}
+.row+.row{border-top:1px solid var(--line)}
+.label{padding-right:3px;font-weight:600;line-height:1.22}
+.pick{width:clamp(55px,16vw,68px);font-size:.9rem;padding:4px 3px;font-weight:600}
+.pick[aria-pressed=true],.chip[aria-pressed=true],.gut[aria-pressed=true],.primary{color:var(--green-ink);background:var(--green);border-color:var(--green)}
+.pick[data-pick=issue][aria-pressed=true],.gut[data-val=No][aria-pressed=true]{color:var(--red-ink);background:var(--rust);border-color:var(--rust)}
+.pick[aria-pressed=true],.chip[aria-pressed=true],.gut[aria-pressed=true]{font-weight:780}
+.talk-card{padding:14px;display:grid;gap:16px}
+.money{position:relative}.money span{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}.money input{padding-left:27px;font-variant-numeric:tabular-nums}
+.ask{color:var(--green);border-left:3px solid var(--green);padding-left:10px;font-weight:650;margin:1px 0 6px}
+.choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.chip,.gut{font-size:.93rem}.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px}
+.optional{font-weight:450;color:var(--muted)}
+.export{margin-top:12px;align-items:stretch}.export button{min-height:52px;border-radius:12px}
+#share{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;font-size:1.03rem}#share svg{width:20px;height:20px}
+#copy{padding-inline:18px;color:var(--green)}
+#notice{font-size:.88rem;color:var(--green);margin-top:8px;text-align:center}#notice:empty{display:none}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:16px;width:min(450px,calc(100% - 24px));padding:16px;max-height:90vh}
+dialog::backdrop{background:#081a1499}.dialog-head h2{font:500 1.5rem var(--serif)}#manualText{margin:10px 0;height:35vh}
+@media(max-width:350px){.page{padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}.talk-card,#placeSetup{padding:11px}.label{font-size:.95rem}.row{padding-left:9px}.chip{padding-inline:10px}}
 </style>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7M5 9v11h14V9M9 20v-7h6v7"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="m14 5 5 5M4 20l5-1L20 8a2 2 0 0 0-4-4L5 15z"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol><symbol id="i-entry" viewBox="0 0 24 24"><path d="M4 20h16M6 20V4h11v16M13 13h1"/></symbol><symbol id="i-unit" viewBox="0 0 24 24"><path d="M3 4h18v16H3zM11 4v8h10M8 20v-5"/></symbol><symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M3 14h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4zM7 14V7a3 3 0 0 1 6 0v1"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3c-2 3-7 8-7 12a7 7 0 0 0 14 0c0-4-5-9-7-12zM8 15a4 4 0 0 0 3 4"/></symbol><symbol id="i-comfort" viewBox="0 0 24 24"><path d="M8 14.5V6a3 3 0 0 1 6 0v8.5a5 5 0 1 1-6 0ZM11 9v8M17 5h3M17 9h2"/></symbol><symbol id="i-pass" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-11"/></symbol><symbol id="i-issue" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4zM12 9v4M12 16v.2"/></symbol><symbol id="i-na" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-review" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol></defs></svg>
-<header class="wrap mast">
- <div class="topline"><span class="brand"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-home"></use></svg> VIEWING NOTES</span><button class="bare" id="newPlace"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-plus"></use></svg> New place</button></div>
- <div class="titleline"><h1 id="placeTitle">New viewing</h1><button class="editplace" id="editPlace" aria-label="Edit place or open a saved place" aria-controls="placeSetup" aria-expanded="false"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-edit"></use></svg></button></div>
- <div class="place-meta"><span id="placeSub">Apartment viewing</span><span id="saveBadge" class="save">On this device</span></div>
- <p id="storageProblem" hidden role="alert">Storage is unavailable. Copy or share your notes before you leave.</p>
- <div id="placeSetup" hidden>
-  <div class="grid2"><div class="field"><label for="placeName">Place name</label><input id="placeName" maxlength="140" autocomplete="off" placeholder="Name this viewing"></div>
-   <div class="field"><label for="placeType">Type</label><select id="placeType"><option value="">Select type</option><option value="corporate">Corporate</option><option value="basement">Basement</option><option value="house">House</option><option value="condo">Condo</option></select></div></div>
-  <div class="setuprow"><div id="savedWrap" class="field" hidden><label for="savedPlaces">Saved places</label><select id="savedPlaces"><option value="">Open another place</option></select></div><button class="btn" id="closeSetup">Done</button></div>
- </div>
+<div class="page">
+<header>
+  <div class="top"><span class="brand"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5.5 9v11h13V9M10 20v-7h4v7"/></svg>VIEWING NOTES</span><button id="editPlace" aria-controls="placeSetup" aria-expanded="false">Places<svg aria-hidden="true" viewBox="0 0 18 18"><path d="m4 7 5 5 5-5"/></svg></button></div>
+  <h1 id="placeTitle">New viewing</h1>
+  <div class="meta"><span id="placeSub">Apartment viewing</span><span id="device" class="device"><span id="saveState">On this device</span><span id="offlineReady" hidden>· Offline ready</span></span></div>
+  <p id="storageProblem" class="warning" role="alert" hidden>Not saved on this device. Copy your notes before closing.</p>
+  <p id="offlineProblem" class="warning" role="status" hidden>Offline reopening isn’t ready. Keep this page open.</p>
+  <div id="placeSetup" hidden>
+    <div class="field" id="savedWrap" hidden><label for="savedPlaces">Saved places</label><select id="savedPlaces"></select></div>
+    <div class="edit-grid"><div class="field"><label for="placeName">Place name</label><input id="placeName" maxlength="140" autocomplete="off" placeholder="Name this place"></div>
+    <div class="field"><label for="placeType">Type</label><select id="placeType"><option value="">Select type</option><option value="corporate">Corporate</option><option value="basement">Basement</option><option value="house">House</option><option value="condo">Condo</option></select></div></div>
+    <div class="edit-actions"><button id="newPlace">New place</button><button class="primary" id="closeSetup">Done</button></div>
+  </div>
 </header>
-<nav class="tabs" aria-label="Viewing sections"><div class="wrap"><button class="tab" data-tab="inspect" aria-controls="inspect" aria-current="page">Inspect</button><button class="tab" data-tab="numbers" aria-controls="numbers">Numbers</button><button class="tab" data-tab="people" aria-controls="people">People</button><button class="tab" data-tab="gut" aria-controls="gut">Gut</button></div></nav>
-<main class="wrap">
- <noscript>This checklist needs JavaScript for its controls and local saving.</noscript>
- <section id="inspect" class="panel" aria-labelledby="inspectTitle"><div class="sec-head"><div><p class="kicker">Walk-through</p><h2 id="inspectTitle">Inspection</h2></div><span id="inspectCount" class="smallstat"></span></div><div aria-hidden="true" class="rail"><i id="inspectFill"></i></div><div id="areas"></div></section>
- <section id="numbers" class="panel" aria-labelledby="numbersTitle" hidden><div class="sec-head"><div><p class="kicker">Their offer</p><h2 id="numbersTitle">The numbers</h2></div></div><div id="numberGroups"></div></section>
- <section id="people" class="panel" aria-labelledby="peopleTitle" hidden><div class="sec-head"><div><p class="kicker">At the viewing</p><h2 id="peopleTitle">People &amp; lease</h2></div></div><div id="peopleGroups"></div></section>
- <section id="gut" class="panel" aria-labelledby="gutTitle" hidden><div class="sec-head"><div><p class="kicker">Before you leave</p><h2 id="gutTitle">Gut check</h2></div></div>
-  <div class="group"><div class="ratinghead"><label for="score">Live here for 3 years?</label><output id="ratingValue" for="score">Not rated</output></div><div><input id="score" type="range" min="0" max="10" step="1" value="5"><div class="scale"><span>0 · No</span><span>10 · Absolutely</span></div></div><button id="clearScore" class="textbtn" hidden>Clear rating</button></div>
-  <div id="gutGroups"></div>
- </section>
+<main>
+  <noscript>This page needs JavaScript to show and save the checklist.</noscript>
+  <div id="walk"></div>
+  <section class="stop" aria-labelledby="talkTitle"><h2 id="talkTitle"><span class="step" aria-hidden="true">09</span>The talk</h2>
+    <div class="card talk-card">
+      <div class="field"><label for="rent">Rent they named</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="rent" min="0" step="0.01" inputmode="decimal" autocomplete="off"></div></div>
+      <div><p class="ask" id="askRent">Ask: What's the best you can do on the rent?</p><div class="field"><label for="bestRent">Best they said</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="askRent"></div></div></div>
+      <div role="group" aria-labelledby="utilitiesTitle"><p id="utilitiesTitle" class="caption">Included utilities</p><div id="included" class="choices"></div></div>
+      <div class="field"><label for="start">Earliest move-in date</label><input id="start" type="date"></div>
+      <div role="group" aria-labelledby="gutTitle"><p id="gutTitle" class="caption">Gut call</p><div id="gut" class="seg"></div></div>
+      <div class="field"><label for="free">Short note <span class="optional">(optional)</span></label><textarea id="free" rows="2" maxlength="280"></textarea></div>
+    </div>
+    <div class="export"><button class="primary" id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Send to AI</button><button id="copy">Copy</button></div>
+    <p id="notice" role="status"></p>
+  </section>
 </main>
-<footer class="foot"><div class="barinner"><button id="preview" class="preview"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-review"></use></svg> Preview</button><button id="share" class="send"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-share"></use></svg> Send to AI</button></div></footer>
-<div id="toast" role="status" aria-live="polite"></div>
-<dialog id="shareSheet" aria-labelledby="sheetTitle"><div class="sheethead"><h2 id="sheetTitle">Your summary</h2><button id="closeSheet" class="close" aria-label="Close summary"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-close"></use></svg></button></div>
-<p id="shareHint" class="caption">Only the answers you filled in. You choose the recipient.</p>
-<textarea id="summaryText" aria-label="Plain-text summary" readonly spellcheck="false"></textarea>
-<div class="sheetactions"><button id="copySummary" class="preview">Copy summary</button><button id="shareAgain" class="send"><svg aria-hidden="true" focusable="false" class="icon "><use href="#i-share"></use></svg> Send to AI</button><a id="openWA" class="actionlink" hidden>Open WhatsApp</a></div><p id="copyNotice" role="status" aria-live="polite"></p></dialog>
+</div>
+<dialog id="manual" aria-labelledby="manualTitle"><div class="dialog-head"><h2 id="manualTitle">Copy summary</h2><button id="closeManual">Done</button></div><textarea id="manualText" aria-label="Summary to copy" readonly></textarea><p>Use the selection menu to copy.</p></dialog>
 <script>
 (() => {
 'use strict';
 const $ = id => document.getElementById(id);
-const node = (tag, cls, txt) => {
-  const el = document.createElement(tag);
-  if (cls) el.className = cls;
-  if (txt !== undefined) el.textContent = txt;
-  return el;
-};
-function icon(name, extra = '') {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg'), use = document.createElementNS(ns, 'use');
-  svg.setAttribute('class', 'icon ' + extra); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false');
-  use.setAttribute('href', '#i-' + name); svg.append(use); return svg;
-}
 const typeNames = {corporate:'Corporate', basement:'Basement', house:'House', condo:'Condo'};
-const core = [
-  ['arrival','Arrival & building','entry',[
-    ['entrance','Entrance & locks','Try the front door, buzzer and mailbox.'],
-    ['common','Halls, stairs & garbage','Look for damage, smells and space to move furniture.'],
-    ['outside','Walk to transit','Check the route and how the block feels after dark.'],
-    ['safety','Alarms & exits','Look for smoke and CO alarms and a clear way out.']]],
-  ['unit','Unit & layout','unit',[
-    ['space','Usable space','Pace out each room. Put square footage in Numbers.'],
-    ['light','Daylight','Count windows and check which way they face.'],
-    ['beds','Where does the second bed go?','Check both bed spots, doors and clearance.','Second bed location']]],
-  ['kitchen','Kitchen & bath','kitchen',[
-    ['pressure','Shower pressure','Run the shower and check the flow.'],
-    ['hot','Hot water','See how long it takes to warm up.'],
-    ['under','Under the sink','Look for drips, swelling and patched pipes.'],
-    ['stove','Stove, oven & fridge','Check that they work and you have counter space.'],
-    ['bath','Bathroom','Check privacy, ventilation and the ceiling.']]],
-  ['pests','Pests & moisture','drop',[
-    ['traces','Pest signs','Under the sink, behind the stove and along baseboards: traps, droppings or black dots.'],
-    ['treatment','Past pest treatment','Ask what was treated and when, in this unit and the building.','Last treatment'],
-    ['water','Water damage or mould','Check low walls, window sills and ceilings for stains or fresh paint.']]],
-  ['comfort','Heat, windows & services','comfort',[
-    ['heat','Heat','Is it warm? Check the radiators, baseboards or vents.','Heat source'],
-    ['windows','Windows','Open, close and lock them. Check the seals.'],
-    ['power','Outlets & breaker panel','Look for enough three-prong outlets and access to the panel.'],
-    ['noise','Noise','Stand still with windows shut. Listen for traffic and neighbours.'],
-    ['cell','Cell signal','Check reception inside the unit.']]]
+const stops = [
+  ['Outside', [['outside','Walk to transit']]],
+  ['Entrance & halls', [['entrance','Building entrance'],['common','Halls & stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
+  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','No damp smell','basement']]],
+  ['Living room', [['space','Living room space'],['height','Ceiling height','basement'],['light','Daylight'],['shared','Shared spaces','house']]],
+  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement']]],
+  ['Kitchen', [['stove','Appliance condition'],['traces','No signs of pests']]],
+  ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water']]],
+  ['Comfort', [['heat','Heat'],['windows','Windows open & lock'],['noise','Noise level'],['cell','Cell signal']]]
 ];
-const extras = {
-  basement: ['basement','Basement checks','home',[
-    ['height','Ceiling height','Stand under the ducts and beams.'],
-    ['egress','Bedroom escape window','Does it open easily? Check size, obstructions and bars.'],
-    ['ownEntry','Separate entrance','Your own door, or through the home or garage?','Entrance details'],
-    ['damp','Dampness & smell','Check for mustiness, air freshener, white powder or a dehumidifier. Ask about flooding.'],
-    ['control','Who controls the heat?','Find the thermostat and ask who can adjust it.','Heat controlled by']]],
-  corporate: ['corporate','Corporate building checks','home',[
-    ['pestLog','Pest log','Ask for the treatment record and check the lobby notice board.','What the log says'],
-    ['laundryRoom','Laundry room','Check machines, hours and payment. Put the cost in Numbers.'],
-    ['elevator','Elevator','Try the lift. Can you get furniture to the unit?'],
-    ['repairs','Repairs process','Ask how to report a repair and how soon someone comes.','Repairs contact or process']]],
-  house: ['house','House checks','home',[
-    ['shared','Shared spaces','Which entrance, kitchen, bath, laundry or yard is shared?','Shared spaces'],
-    ['owner','Owner on site','Who lives above or below? Any plans to sell or move in?','Who lives on site'],
-    ['meters','Separate meters','If utilities are shared, ask how bills are split.','Meter or bill split']]],
-  condo: ['condo','Condo checks','home',[
-    ['rules','Building rules for leases','Ask about registration, lease restrictions and move-in bookings.','Lease rules']]]
-};
-const states = [['pass','Pass'],['issue','Issue'],['na','N/A']];
-const yn = ['Yes','No','Unknown'];
-const fields = {
-  rent: {label:'Rent they named', format:'rent', mode:'decimal'},
-  included: {label:'Included in rent', kind:'many', options:['Heat','Water','Hydro','Internet','Laundry','Parking','None']},
-  hydro: {label:'Est. hydro ($/mo)', short:'Est. hydro', format:'rent', mode:'decimal'},
-  laundry: {label:'Laundry ($/load)', short:'Laundry', format:'load', mode:'decimal'},
-  otherCost: {label:'Other fees or utility split'},
-  unitFloor: {label:'Unit, floor & side'},
-  vacant: {label:'How long vacant?'},
-  feetThey: {label:'Sq ft they said', mode:'numeric'}, feetMine:{label:'Sq ft, my guess',mode:'numeric'},
-  built: {label:'Year built',mode:'numeric'}, rented:{label:'Year first rented',mode:'numeric'},
-  bonus: {label:'Free month or bonus offered'}, lower:{label:'Lower rent instead?',kind:'one',options:yn},
-  noBonus: {label:'Rent without the bonus',format:'rent',mode:'decimal'},
-  term: {label:'Lease length offered', placeholder:'e.g. 12 months'}, start:{label:'Earliest start',kind:'date'},
-  showed:{label:'Who showed it?'}, decides:{label:'Who decides the price?'}, landlord:{label:'Landlord on the lease'},
-  applicants:{label:'Other applicants?',kind:'one',options:yn}, asked:{label:'They asked for',kind:'many',options:['Application','Deposit','SIN','Nothing'],hint:'Flag a SIN request. Do not record the number.'},
-  deadline:{label:'Deadline or other requests'},
-  sister:{label:'Reaction to “my sister lives with me”',hint:'Can we both be on the lease from day one?'},
-  assign:{label:'Reaction to assignment & release',hint:'If I move out, can my sister stay on the same lease and rent, with me released? If only I sign, will they approve the assignment in writing now?'},
-  best:{label:'Best thing'},worst:{label:'Worst thing'},free:{label:'Free notes',kind:'memo'},media:{label:'Photos or video sent?',kind:'one',options:['Yes','No']}
-};
-const schemas = {
-  numberGroups:[['Rent & extras','rent','included',['hydro','laundry'],'otherCost'],['Unit & size',['unitFloor','vacant'],['feetThey','feetMine'],['built','rented']],['Offer & lease','bonus','lower','noBonus',['term','start']]],
-  peopleGroups:[['Who’s involved','showed','decides','landlord','applicants'],['What they asked for','asked','deadline'],['Two people on the lease','sister','assign']],
-  gutGroups:[['First impressions','best','worst','free','media']]
-};
-
-const prefix='viewing-notes:v1:', placePrefix=prefix+'place:', activeKey=prefix+'active';
-const params=new URLSearchParams(location.search);
-const p=(params.get('p')||'').trim().slice(0,140), proposedType=(params.get('t')||'').toLowerCase();
-const t=Object.hasOwn(typeNames,proposedType) ? proposedType : '';
-const normal=s=>String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
-const records=new Map(); let lastId='', blocked=false, state;
-let views=new Map(), counters=new Map(), inputs=new Map(), picks=new Map();
+const utilities = ['Heat','Water','Hydro','Internet','Laundry','Parking'];
+const gutCalls = ['Love it','Maybe','No'];
+const inputs = ['rent','bestRent','start','free'];
+const placePrefix='viewing-notes:v1:place:', activeKey='viewing-notes:v1:active';
+const records=new Map();
+let state, lastId='';
+const normal = s => String(s||'').trim().toLowerCase().replace(/\s+/g,' ');
+const sorted = () => [...records.values()].sort((a,b)=>b.touched-a.touched);
+const rowsFor = rows => rows.filter(([, ,type])=>!type || state.type===type);
 function fresh(name='',type='') {
-  return {id:crypto.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,type,fromLink:normal(name),checks:{},answers:{},score:null,tab:'inspect',opened:['arrival'],touched:Date.now()};
+  return {id:crypto.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2),name,type,fromLink:normal(name),checks:{},answers:{},touched:Date.now()};
 }
 function hasNotes(s) {
-  return !!(s.name.trim()||s.type||s.score!==null||Object.values(s.checks).some(x=>x.s)||Object.values(s.answers).some(v=>Array.isArray(v)?v.length:String(v||'').trim()));
+  return !!(s.name.trim()||s.type||Object.values(s.checks).some(x=>x?.s)||Object.values(s.answers).some(v=>Array.isArray(v)?v.length:String(v??'').trim()));
 }
 function readDevice() {
   try {
     for(let i=0;i<localStorage.length;i++) {
-      const k=localStorage.key(i);
-      if(!k?.startsWith(placePrefix)) continue;
-      try { const x=JSON.parse(localStorage.getItem(k)); if(x?.id && typeof x.name==='string' && x.checks && x.answers) records.set(x.id,x); } catch { /* Ignore an unreadable record, not the other places. */ }
+      const k=localStorage.key(i);if(!k?.startsWith(placePrefix))continue;
+      try {const s=JSON.parse(localStorage.getItem(k));if(s?.id&&typeof s.name==='string'&&s.checks&&s.answers)records.set(s.id,s);} catch { /* Other records can still be opened. */ }
     }
     lastId=localStorage.getItem(activeKey)||'';
-  } catch { blocked=true; }
+  } catch { /* Saving below shows the device-storage warning. */ }
 }
 function save() {
-  state.touched=Date.now(); records.set(state.id,state);
-  try { localStorage.setItem(placePrefix+state.id,JSON.stringify(state)); localStorage.setItem(activeKey,state.id); blocked=false; }
-  catch { blocked=true; }
-  $('saveBadge').textContent=blocked?'Not saved':hasNotes(state)?'Saved on device':'On this device';
-  $('saveBadge').classList.toggle('fail',blocked); $('storageProblem').hidden=!blocked;
+  state.touched=Date.now();records.set(state.id,state);
+  let saved=true;
+  try {localStorage.setItem(placePrefix+state.id,JSON.stringify(state));localStorage.setItem(activeKey,state.id);} catch {saved=false;}
+  $('saveState').textContent=saved?(hasNotes(state)?'Saved here':'On this device'):'Not saved';
+  $('device').classList.toggle('failed',!saved);$('storageProblem').hidden=saved;
 }
 function bindEntry(clearQuery=false) {
-  const h={...history.state,viewingPlace:state.id};
   try {
-    if(clearQuery) { const u=new URL(location.href); u.searchParams.delete('p'); u.searchParams.delete('t'); history.replaceState(h,'',u.href); }
-    else history.replaceState(h,'');
-  } catch { try { history.replaceState(h,''); } catch { /* file previews may restrict history. */ } }
+    const u=new URL(location.href);if(clearQuery){u.searchParams.delete('p');u.searchParams.delete('t');}
+    history.replaceState({...history.state,viewingPlace:state.id},'',u.href);
+  } catch { /* Saving does not rely on browser history. */ }
 }
-function start() {
-  readDevice();
-  const sorted=[...records.values()].sort((a,b)=>b.touched-a.touched);
-  state=records.get(history.state?.viewingPlace) || (p ? sorted.find(s=>normal(s.name)===normal(p)||s.fromLink===normal(p)) : t ? undefined : records.get(lastId)) || fresh(p,t);
-  bindEntry(); mount(!state.name || !state.type); save();
-}
-function sections(){return extras[state.type] && Object.hasOwn(extras,state.type) ? [...core,extras[state.type]] : core;}
-function placeHeading(){
+function title() {
   $('placeTitle').textContent=state.name.trim()||'New viewing';
-  $('placeSub').textContent=typeNames[state.type] ? typeNames[state.type]+' viewing' : 'Apartment viewing';
+  $('placeSub').textContent=(typeNames[state.type]||'Apartment')+' viewing';
 }
-function setup(open,focus=false){
-  $('editPlace').setAttribute('aria-expanded',String(open)); $('placeSetup').hidden=!open;
-  if(open) {
-    const select=$('savedPlaces'); select.replaceChildren(new Option('Open another place',''));
-    const others=[...records.values()].filter(s=>s.id!==state.id&&hasNotes(s)).sort((a,b)=>b.touched-a.touched);
-    for(const s of others) select.add(new Option((s.name.trim()||'Untitled viewing')+(typeNames[s.type]?' · '+typeNames[s.type]:''),s.id));
-    $('savedWrap').hidden=!others.length;
-    if(focus) $('placeName').focus();
+function setup(open) {
+  $('editPlace').setAttribute('aria-expanded',String(open));$('placeSetup').hidden=!open;
+  if(!open)return;
+  const others=sorted().filter(s=>s.id!==state.id&&hasNotes(s));
+  const sel=$('savedPlaces');sel.replaceChildren(new Option('Open another place',''));
+  for(const s of others)sel.add(new Option((s.name.trim()||'Untitled viewing')+(typeNames[s.type]?' · '+typeNames[s.type]:''),s.id));
+  $('savedWrap').hidden=!others.length;
+}
+function el(tag,cls,text) {
+  const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
+}
+function pressed(button,on){button.setAttribute('aria-pressed',String(on));}
+function renderWalk() {
+  const walk=$('walk');walk.replaceChildren();
+  stops.forEach(([name,items],i)=>{
+    const stop=el('section','stop'), heading=el('h2'), number=el('span','step',String(i+1).padStart(2,'0')), card=el('div','card');
+    heading.id='stop-'+(i+1);stop.setAttribute('aria-labelledby',heading.id);number.setAttribute('aria-hidden','true');heading.append(number,name);
+    for(const [key,label] of rowsFor(items)){
+      const row=el('div','row'), text=el('span','label',label);text.id='lbl-'+key;
+      row.setAttribute('role','group');row.setAttribute('aria-labelledby',text.id);row.append(text);
+      for(const [pick,name] of [['pass','Good'],['issue','Bad']]){
+        const b=el('button','pick',name);b.dataset.pick=pick;b.setAttribute('aria-label',name+': '+label);pressed(b,state.checks[key]?.s===pick);
+        b.onclick=()=>{const x=state.checks[key] ||= {};x.s=x.s===pick?'':pick;for(const btn of row.querySelectorAll('button'))pressed(btn,x.s===btn.dataset.pick);save();};
+        row.append(b);
+      }
+      card.append(row);
+    }
+    stop.append(heading,card);walk.append(stop);
+  });
+}
+function selectedUtilities(){return utilities.filter(opt=>Array.isArray(state.answers.included)&&state.answers.included.includes(opt));}
+function renderPicks(){for(const b of $('included').children)pressed(b,selectedUtilities().includes(b.dataset.val));for(const b of $('gut').children)pressed(b,state.answers.gut===b.dataset.val);}
+function makeChoices(id,options){
+  for(const opt of options){
+    const b=el('button',id==='gut'?'gut':'chip',opt);b.dataset.val=opt;
+    b.onclick=()=>{
+      if(id==='gut')state.answers.gut=state.answers.gut===opt?'':opt;
+      else{const picks=new Set(selectedUtilities());if(picks.has(opt))picks.delete(opt);else picks.add(opt);state.answers.included=utilities.filter(x=>picks.has(x));}
+      renderPicks();save();
+    };$(id).append(b);
   }
 }
-function switchPlace(next){
-  save(); state=next; bindEntry(true); mount(!state.name||!state.type); save(); window.scrollTo(0,0);
+// The first version allowed a dollar sign and commas in its rent field.
+function amount(v){const s=String(v??'').trim().replace(/^\$\s*/,'').replace(/,/g,'');return s&&Number.isFinite(Number(s))&&Number(s)>=0?s:'';}
+function mount(){
+  $('placeName').value=state.name;$('placeType').value=state.type;title();setup(!state.name||!state.type);renderWalk();renderPicks();
+  for(const id of inputs)$(id).value=id==='rent'||id==='bestRent'?amount(state.answers[id]):state.answers[id]??'';
+  $('notice').textContent='';
 }
+function switchPlace(next){save();state=next;bindEntry(true);mount();save();window.scrollTo(0,0);}
 $('editPlace').onclick=()=>setup($('placeSetup').hidden);
 $('closeSetup').onclick=()=>{setup(false);$('editPlace').focus();};
-$('placeName').oninput=e=>{state.name=e.target.value;placeHeading();save();};
-$('placeType').onchange=e=>{state.type=e.target.value;placeHeading();renderChecks();save();};
-$('savedPlaces').onchange=e=>{const next=records.get(e.target.value);if(next) switchPlace(next);};
-$('newPlace').onclick=()=>{if(hasNotes(state)) switchPlace(fresh());else { selectTab('inspect');setup(true); } $('placeName').focus();};
-function selectTab(name,scroll=true){
-  if(!['inspect','numbers','people','gut'].includes(name)) name='inspect';
-  for(const el of document.querySelectorAll('.tab')) {
-    if(el.dataset.tab===name) el.setAttribute('aria-current','page'); else el.removeAttribute('aria-current');
-  }
-  for(const panel of document.querySelectorAll('.panel')) panel.hidden=panel.id!==name;
-  state.tab=name;
-  if(scroll) {save();window.scrollTo(0,0);}
-}
-for(const tab of document.querySelectorAll('.tab')) tab.onclick=()=>selectTab(tab.dataset.tab);
-function mount(editing){
-  $('placeName').value=state.name; $('placeType').value=state.type; placeHeading();setup(editing);renderChecks();renderAnswers();renderScore();selectTab(state.tab,false);
-}
-function updateCheck(key){
-  const x=state.checks[key]||{}, v=views.get(key), prompt=x.s==='issue' ? 'Issue note' : x.s==='pass' ? v.detail : '';
-  for(const b of v.buttons) b.setAttribute('aria-pressed',String(x.s===b.dataset.pick));
-  v.noteBox.hidden=!prompt;
-  if(prompt){v.note.setAttribute('aria-label',prompt+' for '+v.title);v.note.placeholder=prompt+' (optional)';v.note.value=x[x.s]||'';}
-}
-function progress(){
-  let n=0,total=0;
-  for(const [key,,,rows] of sections()){
-    const done=rows.filter(([id])=>state.checks[id]?.s).length;
-    counters.get(key).textContent=done+' / '+rows.length; n+=done;total+=rows.length;
-  }
-  $('inspectCount').textContent=n+' / '+total+' marked';$('inspectFill').style.width=100*n/total+'%';
-}
-function renderChecks(){
-  views=new Map();counters=new Map();const areas=$('areas');areas.replaceChildren();
-  for(const [key,title,ico,rows] of sections()){
-    const d=node('details','area'), s=node('summary'),tile=node('span','tile'),cnt=node('span','count');
-    const record=state; d.open=state.opened?.includes(key)??(key==='arrival'); tile.append(icon(ico));
-    s.append(tile,node('span','area-title',title),cnt,icon('down','chev'));counters.set(key,cnt);d.append(s);
-    d.addEventListener('toggle',()=>{if(!d.isConnected||record!==state)return;const keys=new Set(state.opened||[]); if(d.open)keys.add(key);else keys.delete(key);state.opened=[...keys];save();});
-    for(const [id,label,hint,detail] of rows){
-      const box=node('div','item'), h=node('h3','',label), buttons=node('div','statusset');
-      h.id='check-'+id; buttons.setAttribute('role','group'); buttons.setAttribute('aria-labelledby',h.id);
-      const controls=states.map(([pick,txt])=>{
-        const b=node('button','status'); b.dataset.pick=pick;b.dataset.check=id;b.setAttribute('aria-label',txt+': '+label); b.append(icon(pick),document.createTextNode(txt));
-        b.onclick=()=>{const x=state.checks[id] ||= {};x.s=x.s===pick?'':pick;updateCheck(id);progress();save();};buttons.append(b);return b;
-      });
-      const noteBox=node('div','note'),note=node('input');note.type='text';note.id='note-'+id;note.maxLength=400;
-      note.oninput=()=>{const x=state.checks[id];if(x?.s){x[x.s]=note.value;save();}};
-      noteBox.append(note);box.append(h,node('p','hint',hint),buttons,noteBox);d.append(box);
-      views.set(id,{buttons:controls,noteBox,note,detail,title:label});updateCheck(id);
-    }
-    areas.append(d);
-  }
-  progress();
-}
-function fieldNode(key) {
-  const f=fields[key], choice=f.kind==='many'||f.kind==='one', field=node('div',choice?'entries':'field');
-  const label=node(choice?'span':'label','fieldtitle',f.label);label.id='lbl-'+key;field.append(label);
-  if(f.hint){const h=node('p','helper',f.hint); h.id='help-'+key; field.append(h);}
-  if(choice){
-    const list=node('div',f.kind==='many'?'toggles':'seg'); if(f.options.length===2) list.style.gridTemplateColumns='repeat(2,minmax(0,1fr))';
-    list.id='field-'+key;list.setAttribute('role','group');list.setAttribute('aria-labelledby',label.id);
-    if(f.hint)list.setAttribute('aria-describedby','help-'+key);
-    const buttons=f.options.map(opt=>{
-      const b=node('button',f.kind==='many'?'pill':'',opt==='SIN'?'SIN: red flag':opt);if(opt==='SIN')b.classList.add('flag');
-      b.dataset.val=opt;
-      b.onclick=()=>{ const val=state.answers[key];
-        if(f.kind==='one') state.answers[key]=val===opt?'':opt;
-        else {const a=new Set(val||[]), off=a.has(opt);if(off)a.delete(opt);else if(['None','Nothing'].includes(opt)){a.clear();a.add(opt);}else{a.delete('None');a.delete('Nothing');a.add(opt);}state.answers[key]=f.options.filter(x=>a.has(x));}
-        refreshPick(key);save();
-      };
-      list.append(b);return b;
-    });picks.set(key,buttons);field.append(list);
-  }else{
-    const el=node(f.kind==='memo'?'textarea':'input'); el.id='field-'+key;label.htmlFor=el.id;
-    if(f.kind==='memo'){el.rows=3;el.maxLength=8000;}else {el.type=f.kind==='date'?'date':'text';el.maxLength=400;}
-    if(f.mode)el.inputMode=f.mode;
-    if(f.format==='rent'&&key==='rent')el.placeholder='$ per month';else if(f.format==='rent'&&key==='noBonus')el.placeholder='$ per month';else if(f.placeholder)el.placeholder=f.placeholder;
-    if(f.hint)el.setAttribute('aria-describedby','help-'+key);
-    el.autocomplete='off';el.oninput=el.onchange=()=>{state.answers[key]=el.value;save();};field.append(el);inputs.set(key,el);
-  }
-  return field;
-}
-function buildFields(){
-  for(const [where,groups] of Object.entries(schemas))for(const [title,...rows] of groups){
-    const g=node('div','group');g.append(node('h3','',title));
-    for(const row of rows){if(Array.isArray(row)){const pair=node('div','grid2');pair.append(...row.map(fieldNode)); g.append(pair);}else g.append(fieldNode(row));}
-    $(where).append(g);
-  }
-}
-function refreshPick(key){const v=state.answers[key];for(const b of picks.get(key))b.setAttribute('aria-pressed',String(Array.isArray(v)?v.includes(b.dataset.val):v===b.dataset.val));}
-function renderAnswers(){for(const [key,el] of inputs)el.value=state.answers[key]??'';for(const key of picks.keys())refreshPick(key);}
-function renderScore(){const s=state.score; $('score').value=s??5; $('ratingValue').textContent=s===null?'Not rated':s+' / 10';$('score').setAttribute('aria-valuetext',s===null?'Not rated':s+' out of 10');$('clearScore').hidden=s===null;}
-function setScore(){state.score=Number($('score').value);renderScore();save();}
-$('score').oninput=$('score').onchange=$('score').onclick=setScore;
-$('clearScore').onclick=()=>{state.score=null;renderScore();save();$('score').focus();};
-
-function answerLine(key) {
-  const f=fields[key];let val=state.answers[key];
-  if(Array.isArray(val)) { val=val.filter(x=>x!=='SIN').join(', '); }
-  const text=String(val??'').trim();if(!text)return '';
-  const amount=text.replace(/^\$\s*/,'');
-  return (f.short||f.label).replace(/\?$/,'')+': '+(f.format==='rent'?'$'+amount+'/mo':f.format==='load'?'$'+amount+'/load':text);
-}
-function linesFor(area){return schemas[area].flatMap(([, ...rows])=>rows.flat()).map(answerLine).filter(Boolean);}
+$('newPlace').onclick=()=>{if(hasNotes(state))switchPlace(fresh());$('placeName').focus();};
+$('savedPlaces').onchange=e=>{const next=records.get(e.target.value);if(next)switchPlace(next);};
+$('placeName').oninput=e=>{state.name=e.target.value;title();save();};
+$('placeType').onchange=e=>{state.type=e.target.value;title();renderWalk();save();};
+for(const id of inputs)$(id).oninput=$(id).onchange=()=>{state.answers[id]=$(id).value;save();};
 function summary(){
   const name=state.name.trim(),type=typeNames[state.type];
-  const parts=[(name?'Viewing: '+name:'Viewing notes')+(type?' ('+type+')':'')];
-  const issues=[],pass=[],na=[];
-  if(state.answers.asked?.includes('SIN'))issues.push('SIN requested (red flag)');
-  for(const [,,,rows] of sections())for(const [id,label,,detail] of rows){
-    const x=state.checks[id];if(!x?.s)continue;
-    if(x.s==='issue')issues.push(label+(x.issue?.trim()?': '+x.issue.trim():''));
-    if(x.s==='pass')pass.push(label+(detail && x.pass?.trim()?' ('+x.pass.trim()+')':''));
-    if(x.s==='na')na.push(label);
+  const lines=[(name?'Viewing: '+name:'Viewing notes')+(type?' ('+type+')':'')];
+  const bad=[],good=[];
+  for(const [,items] of stops)for(const [key,label] of rowsFor(items)){
+    const s=state.checks[key]?.s;if(s==='issue')bad.push(label);if(s==='pass')good.push(label);
   }
-  const group=(heading,items)=>{if(items.length)parts.push(heading+'\n'+items.join('\n'));};
-  group('Issues',issues);group('Numbers',linesFor('numberGroups'));
-  const gut=linesFor('gutGroups');if(state.score!==null)gut.unshift('Live here for 3 years: '+state.score+'/10');group('Gut',gut);
-  group('People & lease',linesFor('peopleGroups'));
-  group('Other checks',[pass.length?'Pass: '+pass.join('; '):'',na.length?'N/A: '+na.join('; '):''].filter(Boolean));
-  return parts.join('\n\n');
+  if(bad.length)lines.push('Bad: '+bad.join('; '));if(good.length)lines.push('Good: '+good.join('; '));
+  for(const [id,label] of [['rent','Rent they named'],['bestRent','Best they said']]){
+    const value=amount(state.answers[id]);if(value!==''){const n=Number(value);lines.push(label+': $'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+'/mo');}
+  }
+  const included=selectedUtilities();if(included.length)lines.push('Included: '+included.join(', '));
+  if(state.answers.start)lines.push('Earliest move-in: '+state.answers.start);
+  if(gutCalls.includes(state.answers.gut))lines.push('Gut call: '+state.answers.gut);
+  const note=state.answers.free?.trim();if(note)lines.push('Note: '+note);
+  return lines.join('\n');
 }
-let toastTimer, opener;
-function toast(msg){ const box=$('toast');box.textContent=msg;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{box.textContent='';},3500); }
-const sheet=$('shareSheet');
-function showSheet(text,whatsapp=false){
-  $('summaryText').value=text;$('openWA').hidden=!whatsapp;$('shareAgain').hidden=whatsapp;
-  $('shareHint').textContent=whatsapp?'Choose your chat in WhatsApp. If it does not open, copy the summary.':'Only the answers you filled in. You choose the recipient.';
-  $('openWA').href='whatsapp://send?text='+encodeURIComponent(text);$('copyNotice').textContent='';
-  if(!sheet.open){opener=document.activeElement;if(sheet.showModal)sheet.showModal();else sheet.setAttribute('open','');$('closeSheet').focus();}
+async function copy(text,fromShare=false){
+  const message=fromShare?'Share unavailable. Summary copied.':'Summary copied.';
+  try {await navigator.clipboard.writeText(text);$('notice').textContent=message;return;} catch { /* Use the browser’s text selection instead. */ }
+  const dialog=$('manual'),field=$('manualText');field.value=text;
+  if(!dialog.open)dialog.showModal();field.focus();field.select();field.setSelectionRange(0,text.length);
+  try {if(document.execCommand('copy')){dialog.close();$('notice').textContent=message;}} catch { /* Keep the text selected for manual copy. */ }
 }
-function dismiss(){if(sheet.close)sheet.close();else {sheet.removeAttribute('open');opener?.focus();}}
-$('closeSheet').onclick=dismiss;
-sheet.addEventListener('close',()=>{opener?.focus();});
-$('preview').onclick=()=>showSheet(summary());
-async function copyText(){
-  const field=$('summaryText'); let ok=false;
-  try {await navigator.clipboard.writeText(field.value);ok=true;} catch {field.focus();field.select();field.setSelectionRange(0,field.value.length);try{ok=document.execCommand('copy');}catch{}}
-  if(ok){$('copyNotice').textContent='Copied to clipboard.';toast('Copied to clipboard.');}
-  else {$('copyNotice').textContent='Text selected. Choose Copy from the selection menu.';}
-}
-$('copySummary').onclick=copyText;
-async function send(){
-  const text=summary();
+$('closeManual').onclick=()=>$('manual').close();
+$('copy').onclick=()=>copy(summary());
+$('share').onclick=async()=>{
+  const text=summary();$('notice').textContent='';
   if(typeof navigator.share==='function'){
-    try {await navigator.share({text});if(sheet.open)dismiss();return;}
-    catch(err){if(err?.name==='AbortError')return;}
+    try{await navigator.share({text});return;}catch(err){if(err?.name==='AbortError')return;}
   }
-  // App installation is not observable. Leave Copy available under the handoff.
-  showSheet(text,true);
-  try {$('openWA').click();}catch {await copyText();}
+  await copy(text,true);
+};
+readDevice();
+const params=new URLSearchParams(location.search),p=(params.get('p')||'').trim().slice(0,140),q=(params.get('t')||'').toLowerCase(),t=Object.hasOwn(typeNames,q)?q:'';
+const linked=p?sorted().find(s=>(normal(s.name)===normal(p)||s.fromLink===normal(p))&&(!t||s.type===t)):null;
+state=records.get(history.state?.viewingPlace)||linked||(!p&&!t?records.get(lastId):null)||fresh(p,t);
+makeChoices('included',utilities);makeChoices('gut',gutCalls);bindEntry();mount();save();
+if(/^https?:$/.test(location.protocol)){
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('offlineReady').hidden=false;}).catch(()=>{$('offlineProblem').hidden=false;});
+  }else $('offlineProblem').hidden=false;
 }
-$('share').onclick=$('shareAgain').onclick=send;
-buildFields();start();
 })();
 </script>
 </body>
