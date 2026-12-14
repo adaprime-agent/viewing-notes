@@ -97,7 +97,7 @@ dialog::backdrop{background:#081a1499}.dialog-head h2{font:500 1.5rem var(--seri
 <main>
   <noscript>This page needs JavaScript to show and save the checklist.</noscript>
   <div id="walk"></div>
-  <section class="stop" aria-labelledby="talkTitle"><h2 id="talkTitle"><span class="step" aria-hidden="true">09</span>The talk</h2>
+  <section class="stop" aria-labelledby="talkTitle"><h2 id="talkTitle"><span class="step" aria-hidden="true">08</span>The talk</h2>
     <div class="card talk-card">
       <div class="field"><label for="rent">Rent they named</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="rent" min="0" step="0.01" inputmode="decimal" autocomplete="off"></div></div>
       <div><p class="ask" id="askRent">Ask: What's the best monthly rent or, if the rent is fixed, the best move-in special for this suite on a two-year lease?</p><div class="field"><label for="bestRent">Best they said</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="askRent"></div></div></div>
@@ -121,12 +121,11 @@ const typeNames = {corporate:'Corporate', basement:'Basement', house:'House', co
 const stops = [
   ['Outside', [['outside','Walk to transit']]],
   ['Entrance & halls', [['entrance','Entrance locks and lighting'],['rentsafe','RentSafeTO sign colour','corporate'],['common','Halls and stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
-  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','Smell']]],
-  ['Living room', [['space','Living room size'],['height','Ceiling height','basement'],['waterMarks','Walls near the floor (water marks)','basement'],['light','Daylight'],['ceiling','Ceiling (stains)'],['outlets','Outlets (plug in charger)'],['shared','Shared spaces','house']]],
-  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement'],['bedbugs','Baseboards (bed bug signs)'],['alarms','Smoke and CO alarms']]],
+  ['Walking in', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','Smell'],['alarms','Smoke and CO alarms'],['cell','Cell signal']]],
+  ['Living room', [['space','Living room size'],['light','Daylight'],['ceiling','Ceiling (stains)'],['windows','Windows (open and lock)'],['heat','Heat (rads or vents warm)'],['outlets','Outlets (plug in charger)'],['height','Ceiling height','basement'],['waterMarks','Walls near the floor (water marks)','basement'],['shared','Shared spaces','house']]],
   ['Kitchen', [['underSink','Under the sink (leaks, mould)'],['traces','Cupboards (droppings, traps)'],['fridge','Fridge and freezer'],['oven','Stove and oven'],['dishwasher','Dishwasher (if any)']]],
   ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water'],['drains','Drains'],['toilet','Toilet'],['fan','Bathroom fan'],['bathMould','Caulk and grout (mould)']]],
-  ['Heat, windows & noise', [['heat','Heat (rads or vents warm)'],['windows','Windows (open and lock)'],['noise','Noise'],['cell','Cell signal']]]
+  ['Bedroom', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['bedbugs','Baseboards (bed bug signs)'],['egress','Bedroom escape window','basement'],['noise','Noise']]]
 ];
 const utilities = ['Heat','Water','Hydro','Internet','Laundry','Parking'];
 const gutCalls = ['Love it','Maybe','No'];

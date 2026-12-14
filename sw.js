@@ -1,6 +1,6 @@
 /* Keep just the public page on this device, never viewing names or answers. */
 const prefix = 'viewing-notes-shell:';
-const cacheName = prefix + '3163098d986664c4';
+const cacheName = prefix + '4236786a15c5f09f';
 const root = new URL(self.registration.scope);
 const shell = new URL('index.html', root);
 self.addEventListener('install', event => {
