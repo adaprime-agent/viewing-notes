@@ -101,6 +101,7 @@ dialog::backdrop{background:#081a1499}.dialog-head h2{font:500 1.5rem var(--seri
     <div class="card talk-card">
       <div class="field"><label for="rent">Rent they named</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="rent" min="0" step="0.01" inputmode="decimal" autocomplete="off"></div></div>
       <div><p class="ask" id="askRent">Ask: What's the best you can do on the rent?</p><div class="field"><label for="bestRent">Best they said</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="askRent"></div></div></div>
+      <div id="lease24" hidden><p class="ask" id="ask24">Ask: Would a 24-month lease get a better rent?</p><div class="field"><label for="bestRent24">Best for 24 months</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent24" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="ask24"></div></div></div>
       <div role="group" aria-labelledby="utilitiesTitle"><p id="utilitiesTitle" class="caption">Included utilities</p><div id="included" class="choices"></div></div>
       <div class="field"><label for="start">Earliest move-in date</label><input id="start" type="date"></div>
       <div role="group" aria-labelledby="gutTitle"><p id="gutTitle" class="caption">Gut call</p><div id="gut" class="seg"></div></div>
@@ -129,7 +130,7 @@ const stops = [
 ];
 const utilities = ['Heat','Water','Hydro','Internet','Laundry','Parking'];
 const gutCalls = ['Love it','Maybe','No'];
-const inputs = ['rent','bestRent','start','free'];
+const inputs = ['rent','bestRent','bestRent24','start','free'];
 const placePrefix='viewing-notes:v1:place:', activeKey='viewing-notes:v1:active';
 const records=new Map();
 let state, lastId='';
@@ -180,7 +181,9 @@ function el(tag,cls,text) {
   const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
 }
 function pressed(button,on){button.setAttribute('aria-pressed',String(on));}
-function renderWalk() {
+const asksLease24 = () => ['basement','house','condo'].includes(state.type);
+function renderForType() {
+  $('lease24').hidden=!asksLease24();
   const walk=$('walk');walk.replaceChildren();
   stops.forEach(([name,items],i)=>{
     const stop=el('section','stop'), heading=el('h2'), number=el('span','step',String(i+1).padStart(2,'0')), card=el('div','card');
@@ -213,8 +216,8 @@ function makeChoices(id,options){
 // The first version allowed a dollar sign and commas in its rent field.
 function amount(v){const s=String(v??'').trim().replace(/^\$\s*/,'').replace(/,/g,'');return s&&Number.isFinite(Number(s))&&Number(s)>=0?s:'';}
 function mount(){
-  $('placeName').value=state.name;$('placeType').value=state.type;title();setup(!state.name||!state.type);renderWalk();renderPicks();
-  for(const id of inputs)$(id).value=id==='rent'||id==='bestRent'?amount(state.answers[id]):state.answers[id]??'';
+  $('placeName').value=state.name;$('placeType').value=state.type;title();setup(!state.name||!state.type);renderForType();renderPicks();
+  for(const id of inputs)$(id).value=$(id).type==='number'?amount(state.answers[id]):state.answers[id]??'';
   $('notice').textContent='';
 }
 function switchPlace(next){save();state=next;bindEntry(true);mount();save();window.scrollTo(0,0);}
@@ -223,7 +226,7 @@ $('closeSetup').onclick=()=>{setup(false);$('editPlace').focus();};
 $('newPlace').onclick=()=>{if(hasNotes(state))switchPlace(fresh());$('placeName').focus();};
 $('savedPlaces').onchange=e=>{const next=records.get(e.target.value);if(next)switchPlace(next);};
 $('placeName').oninput=e=>{state.name=e.target.value;title();save();};
-$('placeType').onchange=e=>{state.type=e.target.value;title();renderWalk();save();};
+$('placeType').onchange=e=>{state.type=e.target.value;title();renderForType();save();};
 for(const id of inputs)$(id).oninput=$(id).onchange=()=>{state.answers[id]=$(id).value;save();};
 function summary(){
   const name=state.name.trim(),type=typeNames[state.type];
@@ -233,8 +236,10 @@ function summary(){
     const s=state.checks[key]?.s;if(s==='issue')bad.push(label);if(s==='pass')good.push(label);
   }
   if(bad.length)lines.push('Bad: '+bad.join('; '));if(good.length)lines.push('Good: '+good.join('; '));
-  for(const [id,label] of [['rent','Rent they named'],['bestRent','Best they said']]){
-    const value=amount(state.answers[id]);if(value!==''){const n=Number(value);lines.push(label+': $'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+'/mo');}
+  const prices=[['rent','Rent they named','/mo'],['bestRent','Best they said','/mo']];
+  if(asksLease24())prices.push(['bestRent24','Best for 24 months','']);
+  for(const [id,label,suffix] of prices){
+    const value=amount(state.answers[id]);if(value!==''){const n=Number(value);lines.push(label+': $'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+suffix);}
   }
   const included=selectedUtilities();if(included.length)lines.push('Included: '+included.join(', '));
   if(state.answers.start)lines.push('Earliest move-in: '+state.answers.start);
