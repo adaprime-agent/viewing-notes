@@ -100,12 +100,12 @@ dialog::backdrop{background:#081a1499}.dialog-head h2{font:500 1.5rem var(--seri
   <section class="stop" aria-labelledby="talkTitle"><h2 id="talkTitle"><span class="step" aria-hidden="true">09</span>The talk</h2>
     <div class="card talk-card">
       <div class="field"><label for="rent">Rent they named</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="rent" min="0" step="0.01" inputmode="decimal" autocomplete="off"></div></div>
-      <div><p class="ask" id="askRent">Ask: What's the best you can do on the rent?</p><div class="field"><label for="bestRent">Best they said</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="askRent"></div></div></div>
-      <div id="lease24" hidden><p class="ask" id="ask24">Ask: Would a 24-month lease get a better rent?</p><div class="field"><label for="bestRent24">Best for 24 months</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent24" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="ask24"></div></div></div>
+      <div><p class="ask" id="askRent">Ask: What's the best monthly rent or, if the rent is fixed, the best move-in special for this suite on a two-year lease?</p><div class="field"><label for="bestRent">Best they said</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent" min="0" step="0.01" inputmode="decimal" autocomplete="off" aria-describedby="askRent"></div></div></div>
+      <div id="lease24" hidden><div class="field"><label for="bestRent24">Best for 24 months</label><div class="money"><span aria-hidden="true">$</span><input type="number" id="bestRent24" min="0" step="0.01" inputmode="decimal" autocomplete="off"></div></div></div>
       <div role="group" aria-labelledby="utilitiesTitle"><p id="utilitiesTitle" class="caption">Included utilities</p><div id="included" class="choices"></div></div>
       <div class="field"><label for="start">Earliest move-in date</label><input id="start" type="date"></div>
       <div role="group" aria-labelledby="gutTitle"><p id="gutTitle" class="caption">Gut call</p><div id="gut" class="seg"></div></div>
-      <div class="field"><label for="free">Short note <span class="optional">(optional)</span></label><textarea id="free" rows="2" maxlength="280"></textarea></div>
+      <div class="field"><label for="free">Move-in special or short note <span class="optional">(optional)</span></label><textarea id="free" rows="2" maxlength="280"></textarea></div>
     </div>
     <div class="export"><button class="primary" id="share"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 15V3m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg>Send to AI</button><button id="copy">Copy</button></div>
     <p id="notice" role="status"></p>
@@ -181,9 +181,9 @@ function el(tag,cls,text) {
   const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;
 }
 function pressed(button,on){button.setAttribute('aria-pressed',String(on));}
-const asksLease24 = () => ['basement','house','condo'].includes(state.type);
+const hasSavedRent24 = () => ['basement','house','condo'].includes(state.type) && amount(state.answers.bestRent24) !== '';
 function renderForType() {
-  $('lease24').hidden=!asksLease24();
+  $('lease24').hidden=!hasSavedRent24();
   const walk=$('walk');walk.replaceChildren();
   stops.forEach(([name,items],i)=>{
     const stop=el('section','stop'), heading=el('h2'), number=el('span','step',String(i+1).padStart(2,'0')), card=el('div','card');
@@ -237,7 +237,7 @@ function summary(){
   }
   if(bad.length)lines.push('Bad: '+bad.join('; '));if(good.length)lines.push('Good: '+good.join('; '));
   const prices=[['rent','Rent they named','/mo'],['bestRent','Best they said','/mo']];
-  if(asksLease24())prices.push(['bestRent24','Best for 24 months','']);
+  if(hasSavedRent24())prices.push(['bestRent24','Best for 24 months','']);
   for(const [id,label,suffix] of prices){
     const value=amount(state.answers[id]);if(value!==''){const n=Number(value);lines.push(label+': $'+n.toLocaleString('en-CA',{minimumFractionDigits:n%1?2:0,maximumFractionDigits:2})+suffix);}
   }
