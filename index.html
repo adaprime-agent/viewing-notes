@@ -120,13 +120,13 @@ const $ = id => document.getElementById(id);
 const typeNames = {corporate:'Corporate', basement:'Basement', house:'House', condo:'Condo'};
 const stops = [
   ['Outside', [['outside','Walk to transit']]],
-  ['Entrance & halls', [['entrance','Entrance locks and lighting'],['rentsafe','RentSafeTO sign colour','corporate'],['common','Halls & stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
-  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','Musty smell']]],
-  ['Living room', [['space','Living room space'],['height','Ceiling height','basement'],['waterMarks','Water marks low on walls','basement'],['light','Daylight'],['ceiling','Ceiling stains'],['outlets','Outlets work (plug in charger)'],['shared','Shared spaces','house']]],
-  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement'],['bedbugs','Bed bug signs on baseboards'],['alarms','Smoke and CO alarms']]],
-  ['Kitchen', [['underSink','Under kitchen sink: leaks, mould, droppings'],['traces','Cupboards: droppings, traps'],['fridge','Fridge and freezer cold'],['oven','Stove burners and oven'],['dishwasher','Inside dishwasher (if any)']]],
-  ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water'],['drains','Drains run fast'],['toilet','Toilet flush and base'],['fan','Bathroom fan'],['bathMould','Mould on caulk and grout']]],
-  ['Heat, windows & noise', [['heat','Heat: rads or vents warm'],['windows','Windows open & lock'],['noise','Noise level'],['cell','Cell signal']]]
+  ['Entrance & halls', [['entrance','Entrance locks and lighting'],['rentsafe','RentSafeTO sign colour','corporate'],['common','Halls and stairs'],['elevator','Elevator','corporate'],['laundryRoom','Laundry room','corporate']]],
+  ['Unit door', [['ownEntry','Own entrance','basement'],['door','Unit door lock'],['damp','Smell']]],
+  ['Living room', [['space','Living room size'],['height','Ceiling height','basement'],['waterMarks','Walls near the floor (water marks)','basement'],['light','Daylight'],['ceiling','Ceiling (stains)'],['outlets','Outlets (plug in charger)'],['shared','Shared spaces','house']]],
+  ['Bedrooms', [['bedroom','Main bed fits'],['beds','Spot for second bed'],['egress','Bedroom escape window','basement'],['bedbugs','Baseboards (bed bug signs)'],['alarms','Smoke and CO alarms']]],
+  ['Kitchen', [['underSink','Under the sink (leaks, mould)'],['traces','Cupboards (droppings, traps)'],['fridge','Fridge and freezer'],['oven','Stove and oven'],['dishwasher','Dishwasher (if any)']]],
+  ['Bathroom', [['pressure','Shower pressure'],['hot','Hot water'],['drains','Drains'],['toilet','Toilet'],['fan','Bathroom fan'],['bathMould','Caulk and grout (mould)']]],
+  ['Heat, windows & noise', [['heat','Heat (rads or vents warm)'],['windows','Windows (open and lock)'],['noise','Noise'],['cell','Cell signal']]]
 ];
 const utilities = ['Heat','Water','Hydro','Internet','Laundry','Parking'];
 const gutCalls = ['Love it','Maybe','No'];
